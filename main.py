@@ -1,7 +1,10 @@
 import os
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from schemas.responses import ExtractResponse, HealthResponse
 from services.scraper import (
@@ -11,14 +14,23 @@ from services.scraper import (
     extract_main_content,
 )
 
+STATIC_DIR = Path(__file__).parent / "static"
+
 app = FastAPI(
     title="Web Scraper API",
     description="Microservicio de extracción de contenido web con Trafilatura",
     version="1.0.0",
 )
 
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
-@app.get("/", response_model=HealthResponse, tags=["Health"])
+
+@app.get("/", include_in_schema=False)
+async def serve_frontend() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/health", response_model=HealthResponse, tags=["Health"])
 async def healthcheck() -> HealthResponse:
     return HealthResponse(status="ok", service="web-scraper-api")
 

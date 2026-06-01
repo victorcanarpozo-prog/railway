@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Scraper — Extracción de contenido</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="badge" id="status-badge">Comprobando API…</div>
+        <h1>Web Scraper</h1>
+        <p class="subtitle">
+          Extrae el contenido principal de cualquier página pública con Trafilatura.
+        </p>
+      </header>
+
+      <main class="card">
+        <form id="extract-form">
+          <label for="url-input">URL de la página</label>
+          <div class="input-row">
+            <input
+              type="url"
+              id="url-input"
+              name="url"
+              placeholder="https://example.com"
+              required
+              autocomplete="url"
+            />
+            <button type="submit" id="submit-btn">Extraer contenido</button>
+          </div>
+          <p class="hint">La URL debe comenzar con <code>http://</code> o <code>https://</code></p>
+        </form>
+
+        <div id="error-alert" class="alert alert-error" role="alert"></div>
+
+        <section id="results" class="results" aria-live="polite">
+          <h2 id="result-title"></h2>
+          <div class="meta">
+            <span>URL: <strong id="result-url"></strong></span>
+            <span>Caracteres: <strong id="result-length"></strong></span>
+          </div>
+          <div id="result-content" class="content-box"></div>
+        </section>
+      </main>
+
+      <footer>
+        <a href="/docs" target="_blank" rel="noopener">Documentación API (Swagger)</a>
+        ·
+        <a href="/health" target="_blank" rel="noopener">Healthcheck</a>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
