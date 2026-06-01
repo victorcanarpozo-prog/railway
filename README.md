@@ -32,8 +32,9 @@ Alternativa con Uvicorn directamente:
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-La documentación interactiva estará en:
+Interfaz web y documentación:
 
+- **Interfaz web:** http://127.0.0.1:8000/
 - Swagger UI: http://127.0.0.1:8000/docs
 - ReDoc: http://127.0.0.1:8000/redoc
 
@@ -41,7 +42,8 @@ La documentación interactiva estará en:
 
 | Método | Ruta | Descripción |
 |--------|------|-------------|
-| `GET` | `/` | Healthcheck del servicio |
+| `GET` | `/` | Interfaz web para extraer contenido |
+| `GET` | `/health` | Healthcheck del servicio |
 | `GET` | `/api/v1/extract?url=<URL>` | Extrae el contenido principal de una página |
 
 ### Ejemplo
@@ -67,6 +69,7 @@ uvicorn main:app --host 0.0.0.0 --port $PORT
 ```text
 .
 ├── main.py                 # Aplicación FastAPI y rutas
+├── static/                 # Interfaz web (HTML, CSS, JS)
 ├── services/
 │   └── scraper.py          # Lógica de descarga y extracción (Trafilatura)
 ├── schemas/
